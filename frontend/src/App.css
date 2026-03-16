@@ -1,0 +1,296 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background: #1e293b;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  color: #38bdf8;
+}
+
+.header nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.header nav button {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.header nav button:hover, .header nav button.active {
+  background: #334155;
+  color: #fff;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Dashboard */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: #1e293b;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.stat-card h3 {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.agents-overview h2, .agents-page h2, .logs-page h2, .costs-page h2 {
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.agents-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.agent-card {
+  background: #1e293b;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.agent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.agent-name {
+  font-weight: 600;
+  color: #fff;
+}
+
+.agent-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.agent-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.empty {
+  color: #64748b;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Agents Page */
+.register-agent {
+  background: #1e293b;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.register-agent form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.register-agent input, .register-agent select {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #fff;
+  flex: 1;
+  min-width: 200px;
+}
+
+.register-agent button {
+  padding: 0.75rem 1.5rem;
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.register-agent button:hover {
+  background: #16a34a;
+}
+
+.agents-table table {
+  width: 100%;
+  background: #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.agents-table th, .agents-table td {
+  padding: 1rem;
+  text-align: left;
+}
+
+.agents-table th {
+  background: #334155;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.agents-table td {
+  border-bottom: 1px solid #334155;
+}
+
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+/* Logs Page */
+.logs-list {
+  background: #1e293b;
+  border-radius: 12px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #334155;
+  display: flex;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-time {
+  color: #64748b;
+  min-width: 80px;
+}
+
+.log-level {
+  min-width: 60px;
+  font-weight: 600;
+}
+
+.log-info .log-level { color: #38bdf8; }
+.log-warn .log-level { color: #eab308; }
+.log-error .log-level { color: #ef4444; }
+
+.log-message {
+  color: #e2e8f0;
+  flex: 1;
+}
+
+/* Costs Page */
+.cost-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.cost-card {
+  background: #1e293b;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.cost-card h3 {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.cost-card p {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cost-card.highlight p {
+  color: #22c55e;
+}
+
+.cost-by-agent {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.agent-cost {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-bottom: 1px solid #334155;
+}
+
+.agent-cost:last-child {
+  border-bottom: none;
+}
+
+.agent-cost .cost {
+  color: #22c55e;
+  font-weight: 600;
+}
